@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reading room</title>
+<h1>Reading room</h1>
+<script>
+  fetch('/docs/catalog.json').then(response => response.json()).then(data => {
+    document.title = data.title
+  })
+</script>

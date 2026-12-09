@@ -1,0 +1,22 @@
+name: Test Mountproof
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+        if: runner.os == 'Linux'
+      - run: npx playwright-core install chromium
+        if: runner.os == 'Windows'
+      - run: npm test

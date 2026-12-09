@@ -1,0 +1,11 @@
+{"version":2,"width":116,"height":34,"title":"Mountproof on Windows"}
+[0.043,"o","\r\n1. Compare the same build at two prefixes\r\n$ node bin/mountproof.js examples/root-built --base / --base /docs/\r\n"]
+[1.914,"o","PASS  /  · 3 local requests\r\nFAIL  /docs/  · 2 local requests\r\n  404 off-prefix  script  GET /assets/app.js\r\n    From /docs/\r\n    File exists at /docs/assets/app.js. For Vite, build with base '/docs/'.\r\n\r\n2 page run(s), 1 finding(s).\r\n"]
+[1.934,"o","\r\n2. Change the script URL from /assets/app.js to ./assets/app.js\r\n$ node bin/mountproof.js examples/portable --base / --base /docs/\r\n"]
+[3.855,"o","PASS  /  · 3 local requests\r\n"]
+[3.855,"o","PASS  /docs/  · 3 local requests\r\n"]
+[3.855,"o","\r\n2 page run(s), 0 finding(s).\r\n"]
+[3.874,"o","\r\n3. Catch an HTTP 200 that hides a missing JSON file\r\n$ node bin/mountproof.js examples/spa --base /docs/ --spa --page shelf\r\n"]
+[5.112,"o","FAIL  /docs/shelf  · 2 local requests\r\n"]
+[5.112,"o","  200 html-fallback  fetch  GET /docs/catalog.json\r\n"]
+[5.112,"o","    From /docs/shelf\r\n    The SPA rewrite returned index.html. Ship the asset at this path or correct the request.\r\n\r\n1 page run(s), 1 finding(s).\r\n"]

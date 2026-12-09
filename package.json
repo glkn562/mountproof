@@ -1,0 +1,24 @@
+{
+  "name": "mountproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check how a local static build loads under deployment prefixes in Chromium.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mountproof": "bin/mountproof.js"
+  },
+  "scripts": {
+    "start": "node bin/mountproof.js",
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "quickstart": "npm ci --no-audit --no-fund && playwright-core install --only-shell --no-remove chromium && npm run demo"
+  },
+  "dependencies": {
+    "mrmime": "2.0.1",
+    "playwright-core": "1.65.2"
+  }
+}
