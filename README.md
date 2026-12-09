@@ -6,7 +6,7 @@ Check whether your static build will load at its deployment subpath before you u
 
 ## Try it in one command
 
-Extract the ZIP, open a terminal in the folder containing `package.json`, and run this with Node.js 22+ and npm:
+Clone this repository (or download and extract its ZIP), open a terminal in the folder containing `package.json`, and run this with Node.js 22+ and npm:
 
 ```sh
 npm run quickstart
@@ -31,6 +31,23 @@ node bin/mountproof.js ../my-app/dist --base /my-repo/ --json > mountproof-repor
 ```
 
 Pages are relative to each base. The default entry is the mount root. Use `--wait 2000` for requests scheduled after load (default 500 ms). Run `node bin/mountproof.js --help` for all options. To use the shorter `mountproof` command across projects, run `npm link` from this folder after installing the dependencies.
+
+## Run before a GitHub Pages deploy
+
+For a Vite project published at `https://<owner>.github.io/<repo>/`, set `base: '/<repo>/'` in `vite.config.js` (or pass the same value to `vite build --base`). For a site served at the root, use `/`. Mountproof's `--base` must match the path where the build will be served.
+
+On Ubuntu GitHub Actions with Node.js 22+, add this step after the app build and before uploading the Pages artifact. Replace `my-repo` with your repo name and `dist` if your build writes elsewhere. This pins the checker to a known revision:
+
+```yaml
+- name: Check Pages asset paths
+  run: |
+    git clone https://github.com/glkn562/mountproof.git .mountproof
+    git -C .mountproof checkout --detach 3befb86e3d5a02bb379710294c2156f1a67748e1
+    (cd .mountproof && npm ci && npx playwright-core install --with-deps --only-shell chromium)
+    node .mountproof/bin/mountproof.js dist --base /my-repo/
+```
+
+A finding fails the step and reports the requesting page and resolved asset URL. Upload only your build output, not the `.mountproof` folder. Use `--spa --page dashboard` for a deep-route check only if your host rewrites that route to `index.html`; this flag simulates the rewrite, it does not configure the host.
 
 ## Reading a finding
 
